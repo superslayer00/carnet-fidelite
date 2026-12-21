@@ -65,6 +65,17 @@ npm install
 npm start        # ouvre Expo (QR code pour Expo Go, touche w pour le web)
 ```
 
+### Tester sur un téléphone avec Expo Go
+
+1. Installer Expo Go depuis l'App Store ou le Play Store.
+2. Mettre le téléphone et l'ordinateur sur le même Wi-Fi.
+3. Scanner le QR code affiché par `npm start` avec l'appareil photo (ou
+   « Scan QR code » dans Expo Go sur Android).
+4. Si le réseau bloque la connexion : `npx expo start --tunnel`, puis scanner
+   le nouveau QR code.
+
+Le simulateur iOS demande Xcode (`npm run ios`).
+
 Autres commandes :
 
 ```bash
