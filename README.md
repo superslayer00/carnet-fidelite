@@ -14,7 +14,7 @@ débloque à dix tampons.
 ## Fonctionnalités
 
 - Carte de fidélité avec dix tampons, un par visite.
-- Bouton « Ajouter un tampon » avec une petite animation sur le tampon posé.
+- Bouton « Ajouter un tampon » : le tampon se remplit et la carte indique combien il en reste.
 - Bouton « Annuler le dernier tampon » en cas d'erreur.
 - À dix tampons, le bouton devient « Utiliser ma récompense » : la carte se
   vide et le compteur de récompenses augmente.

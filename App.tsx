@@ -1,13 +1,6 @@
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useRef, useState } from "react";
-import {
-  Animated,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { useEffect, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
@@ -33,7 +26,6 @@ function AppContent() {
   const [card, setCard] = useState<CardState | null>(null);
   const [notice, setNotice] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
-  const pop = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
     let active = true;
@@ -63,13 +55,6 @@ function AppContent() {
     update(next);
     setConfirmReset(false);
     setNotice("");
-    pop.setValue(0.4);
-    Animated.spring(pop, {
-      toValue: 1,
-      friction: 4,
-      tension: 140,
-      useNativeDriver: false,
-    }).start();
   }
 
   function handleUndo() {
@@ -181,25 +166,17 @@ function AppContent() {
           <View style={styles.stamps}>
             {Array.from({ length: STAMPS_PER_REWARD }, (_, index) => {
               const filled = index < card.stamps.length;
-              const isLast = filled && index === card.stamps.length - 1;
-              const stamp = (
-                <View style={[styles.stamp, filled && styles.stampFilled]}>
+              return (
+                <View
+                  key={index}
+                  style={[styles.stamp, filled && styles.stampFilled]}
+                >
                   {filled ? (
                     <Text style={styles.stampCheck}>✓</Text>
                   ) : (
                     <Text style={styles.stampNumber}>{index + 1}</Text>
                   )}
                 </View>
-              );
-              return isLast ? (
-                <Animated.View
-                  key={index}
-                  style={{ transform: [{ scale: pop }] }}
-                >
-                  {stamp}
-                </Animated.View>
-              ) : (
-                <View key={index}>{stamp}</View>
               );
             })}
           </View>
