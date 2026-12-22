@@ -101,6 +101,8 @@ firebase deploy --only hosting
 
 | Carte vide | Carte complète | Récompense utilisée |
 | --- | --- | --- |
-| ![Carte vide](docs/carte-vide.png) | ![Carte complète](docs/carte-complete.png) | ![Récompense utilisée](docs/recompense-utilisee.png) |
+| ![Carte vide](docs/carte-vide-iphone.png) | ![Carte complète](docs/carte-complete-iphone.png) | ![Récompense utilisée](docs/recompense-utilisee-iphone.png) |
 
-Captures prises sur la version web, en largeur téléphone (390 px).
+Captures au format iPhone 16 (393 × 852 points, densité 3×), prises dans
+Chrome en émulation mobile sur la version web. Le rendu dans Expo Go est le
+même, car il s'agit du même code React Native.
